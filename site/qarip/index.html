@@ -51,6 +51,17 @@ html,body{margin:0}
 .empty{padding:40px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
 .empty p{color:var(--muted);max-width:40ch}
 </style>
+<style>
+@font-face{font-family:'AQ Qalam';font-display:swap;src:url('/qarip/fonts/preview/aqsuek-qalam.woff2') format('woff2')}
+.own-font{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;align-items:center;padding:clamp(22px,4vw,40px);border-radius:30px;color:#fff;text-decoration:none;background:radial-gradient(120% 160% at 0 0,#2F7F93 0,transparent 60%),linear-gradient(140deg,#17576B,#1F4F3C);margin-block:18px 26px}
+.own-font .big{font:400 clamp(64px,10vw,126px)/1.05 'AQ Qalam',sans-serif;color:#F8D347;overflow-wrap:anywhere}
+.own-font .txt{display:grid;gap:10px;justify-items:start}
+.own-font .new{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#F8D347;color:#15313A}
+.own-font strong{font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.own-font .sub{font-size:16px;color:#E3EEF0}
+.own-font .go{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.own-font{grid-template-columns:1fr}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap"/>
@@ -86,6 +97,11 @@ html,body{margin:0}
       <h1>Қазақша қаріптер каталогы</h1>
       <p class="lead">Әр қаріп тоғыз қазақ әрпіне тексеріледі. Өз мәтініңізді жазып, салыстырып, ұнағанын жүктеп алыңыз.</p>
     </section>
+
+    <a class="own-font" href="/qarip/font/aqsuek-qalam/">
+      <span class="big" aria-hidden="true">Қазақша жаз</span>
+      <span class="txt"><span class="new">Жаңа</span><strong>AQSUEK Qalam, өз қаріпіміз шықты</strong><span class="sub">Қолмен салынған әріптер, 6 стиль, қазақша толық әліпби. Тегін.</span><span class="go">Көріп, жүктеп алу</span></span>
+    </a>
 
     <div class="bar glass strong" role="search">
       <div class="bar-row">
@@ -173,9 +189,9 @@ function drop(F,el){
 }
 const fam=F=>`'${F.family.replace(/'/g,"\\'")}'`;
 function card(F,sample){
-  const lic=F.license==='open'?'Ашық лицензия':'Лицензияны тексеріңіз';
+  const lic=F.license==='own'?'AQSUEK қаріпі, тегін':F.license==='open'?'Ашық лицензия':'Лицензияны тексеріңіз';
   return `<article class="card glass" data-slug="${AQ.esc(F.slug)}">
-    <div class="top"><div><h3>${LIVE?`<a href="/qarip/font/${encodeURIComponent(F.slug)}/">${AQ.esc(F.name)}</a>`:AQ.esc(F.name)}</h3><span class="cat">${AQ.esc(F.cat)}${F.maker?' · '+AQ.esc(F.maker):''}</span></div>${AQ.fontBadge(F)}
+    <div class="top"><div><h3>${LIVE?`<a href="/qarip/font/${encodeURIComponent(F.slug)}/">${AQ.esc(F.name)}</a>`:AQ.esc(F.name)}</h3><span class="cat">${AQ.esc(F.cat)}${F.maker?' · '+AQ.esc(F.maker):''}${F.isNew?' · Жаңа':''}</span></div>${AQ.fontBadge(F)}
       <button class="fav" type="button" data-fav="${AQ.esc(F.slug)}" aria-pressed="${favs.has(F.slug)}" aria-label="${AQ.esc(F.name)}: ұнағандарға қосу">${favs.has(F.slug)?'♥':'♡'}</button></div>
     <div class="sample" style="font-family:${AQ.esc(fam(F))},var(--sys);font-weight:${F.w};font-size:${sz.value}px">${sample}</div>
     <div class="abc" style="font-family:${AQ.esc(fam(F))},var(--sys);font-weight:${F.w}">${ABC}</div>

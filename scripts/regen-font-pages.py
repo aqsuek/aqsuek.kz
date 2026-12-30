@@ -45,6 +45,10 @@ LICENSE = {
         "Personal use",
         "Негізінен жеке қолдануға арналған. Коммерциялық қолданар алдында шарттарды тексеріңіз.",
     ),
+    "own": (
+        "AQSUEK қаріпі",
+        "Бұл — AQSUEK-тің өз қаріпі. Тегін жүктеп, орнатып қолдана аласыз.",
+    ),
     "check": (
         "Лицензияны тексеріңіз",
         "Лицензия туралы толық ақпарат расталмаған. Коммерциялық қолданбас бұрын құқық иесінің шарттарын тексеріңіз.",
@@ -92,6 +96,8 @@ def about_html(font: dict, names: dict[str, str], is_google: bool) -> str:
     elif maker and "Жеке жинақ" not in maker:
         origin.append(f"{name} қаріпін жасаған — {escape(maker)}.")
     origin.append(f"Санаты: {escape(style)} ({escape(font.get('category') or '')}).")
+    if font.get("about"):
+        origin.append(escape(font["about"]))
     parts.append(f"<p>{' '.join(origin)}</p>")
     parts.append(f"<h3>{head}</h3><p>{use}</p>")
     parts.append(
@@ -112,6 +118,31 @@ def about_html(font: dict, names: dict[str, str], is_google: bool) -> str:
     return (
         '<section class="font-detail-about" aria-labelledby="about-title">'
         f'<h2 id="about-title">{name} туралы</h2>' + "".join(parts) + "</section>"
+    )
+
+
+def own_styles(font: dict) -> tuple[str, str]:
+    """(<style> for the head, styles section) for the site's own fonts: every cut as live text."""
+    if font.get("license") != "own" or not font.get("faces"):
+        return "", ""
+    fam = f"{font['name']} Styles"
+    css = "".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{f['weight']};font-style:{f['style']};font-display:swap;src:url('{f['url']}') format('woff2')}}"
+        for f in font["faces"]
+    )
+    css += (
+        f".own-tag{{justify-self:start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--tint-glass);color:var(--on-tint)}}"
+        ".own-cuts{padding:clamp(18px,3vw,28px);margin-bottom:18px;display:grid;gap:14px}.own-cuts h2{font-size:22px}"
+        ".own-cuts p{margin:0;display:grid;gap:2px;min-width:0}.own-cuts small{font-size:13px;color:var(--muted)}"
+        f".own-cuts b{{font:400 clamp(28px,5vw,46px)/1.25 '{fam}',sans-serif;overflow-wrap:anywhere}}"
+    )
+    rows = "".join(
+        f'<p><small>{escape(f["label"])}</small><b style="font-weight:{f["weight"]};font-style:{f["style"]}">Қазақстан, Бали 2027</b></p>'
+        for f in font["faces"]
+    )
+    return (
+        f"<style>{css}</style>\n",
+        f'\n    <section class="own-cuts glass" aria-labelledby="cuts-title"><h2 id="cuts-title">{len(font["faces"])} стиль</h2>{rows}</section>\n',
     )
 
 
@@ -207,6 +238,9 @@ def detail_html(font: dict, names: dict[str, str]) -> str:
             },
         ],
     }
+    own_css, own_cuts = own_styles(font)
+    own_tag = '<span class="own-tag">Жаңа · өз қаріпіміз</span>\n      ' if font.get("isNew") and own_css else ""
+    disclaimer = "Қаріптің авторлық құқығы AQSUEK-ке тиесілі." if own_css else DISCLAIMER
     ld = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
     source_attr = "google" if is_google else "local"
 
@@ -234,7 +268,7 @@ def detail_html(font: dict, names: dict[str, str]) -> str:
 <meta name="twitter:title" content="{escape(title)}"/>
 <meta name="twitter:description" content="{escape(description)}"/>
 <meta name="twitter:image" content="{og_image}"/>
-{chrome.head_assets()}{google_link}<script type="application/ld+json">{ld}</script>
+{chrome.head_assets()}{google_link}{own_css}<script type="application/ld+json">{ld}</script>
 </head>
 <body>
 {chrome.backdrop("ӘҒҚ")}{chrome.header("kk", "qarip")}
@@ -242,7 +276,7 @@ def detail_html(font: dict, names: dict[str, str]) -> str:
   <div class="wrap">
     <nav class="crumbs" aria-label="Жол"><a href="/qarip/">Qarip</a><span aria-hidden="true">/</span><span>{escape(style)}</span></nav>
     <header class="fd-head">
-      <h1>{escape(name)}</h1>
+      {own_tag}<h1>{escape(name)}</h1>
       {author_block}
       <p class="lead">{escape(name)} қаріпін өз мәтініңізбен тексеріп, қазақ әріптерін қарап, жүктеп алыңыз.</p>
     </header>
@@ -269,10 +303,10 @@ def detail_html(font: dict, names: dict[str, str]) -> str:
           <button type="button" class="font-favorite" aria-pressed="false" aria-label="Ұнағандарға қосу"></button>
           <a class="font-detail-stories" href="/tanba/stories/?font={quote_plus(slug)}">Story-де қолдану</a>
         </div>
-        <p class="disclaimer">{escape(DISCLAIMER)}</p>
+        <p class="disclaimer">{escape(disclaimer)}</p>
       </section>
     </div>
-
+{own_cuts}
     <div class="prose glass">{about_html(font, names, is_google).replace('<section class="font-detail-about" aria-labelledby="about-title">', '').replace('</section>', '')}</div>
 
     {similar.replace('class="font-detail-similar"', 'class="block font-detail-similar"').replace('<h2 id="similar-title">', '<div class="head"><h2 id="similar-title">').replace('</h2><div class="similar-grid">', '</h2></div><div class="similar-grid">')}

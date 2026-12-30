@@ -1,5 +1,72 @@
 [
   {
+    "slug": "aqsuek-qalam",
+    "name": "AQSUEK Qalam",
+    "maker": "AQSUEK",
+    "author": "AQSUEK",
+    "style": "Дисплей",
+    "category": "Display",
+    "family": "Local AQSUEK Qalam",
+    "download": "/qarip/files/aqsuek-qalam.zip",
+    "preview": "/qarip/fonts/preview/aqsuek-qalam.woff2",
+    "license": "own",
+    "local": true,
+    "similar": [
+      "afolkalips",
+      "clickuper",
+      "kz-facon",
+      "kz-fighting-words"
+    ],
+    "useCase": "stories",
+    "tags": "stories reels рилс тақырып poster қолжазба handmade",
+    "isNew": true,
+    "about": "Әріптерін AQSUEK өз саяхат карусельдерінің тақырыбына қолмен салған, кейін соны толық қаріпке айналдырды. Қазақша, орысша және латын әліпбиі, цифрлар мен ₸ белгісі бар. Кіші әріптері бас әріптің кішірейген түрі.",
+    "faces": [
+      {
+        "id": "light",
+        "label": "Light",
+        "weight": "300",
+        "style": "normal",
+        "url": "/qarip/fonts/preview/aqsuek-qalam-light.woff2"
+      },
+      {
+        "id": "light-italic",
+        "label": "Light Italic",
+        "weight": "300",
+        "style": "italic",
+        "url": "/qarip/fonts/preview/aqsuek-qalam-light-italic.woff2"
+      },
+      {
+        "id": "regular",
+        "label": "Regular",
+        "weight": "400",
+        "style": "normal",
+        "url": "/qarip/fonts/preview/aqsuek-qalam.woff2"
+      },
+      {
+        "id": "italic",
+        "label": "Italic",
+        "weight": "400",
+        "style": "italic",
+        "url": "/qarip/fonts/preview/aqsuek-qalam-italic.woff2"
+      },
+      {
+        "id": "bold",
+        "label": "Bold",
+        "weight": "700",
+        "style": "normal",
+        "url": "/qarip/fonts/preview/aqsuek-qalam-bold.woff2"
+      },
+      {
+        "id": "bold-italic",
+        "label": "Bold Italic",
+        "weight": "700",
+        "style": "italic",
+        "url": "/qarip/fonts/preview/aqsuek-qalam-bold-italic.woff2"
+      }
+    ]
+  },
+  {
     "slug": "afolkalips",
     "name": "Afolkalips",
     "maker": "Жеке жинақ",

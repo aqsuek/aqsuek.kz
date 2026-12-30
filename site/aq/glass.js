@@ -57,7 +57,7 @@ const AQ=(()=>{
     if(!google&&!faces.length)return null;
     const catKey=String(f.category||f.style||'Other');
     return {name,slug:String(f.slug||name.toLowerCase().replace(/\s+/g,'-')),family:google||String(f.family||'AQ '+name),google,faces,w:400,
-      catKey,cat:String(f.style||CAT_KK[catKey]||catKey),license:f.license==='open'?'open':'check',download:archive(f.download),
+      catKey,cat:String(f.style||CAT_KK[catKey]||catKey),license:f.license==='open'||f.license==='own'?f.license:'check',isNew:!!f.isNew,download:archive(f.download),
       // The catalog names Google as the maker of its Google-hosted fonts; show the designer instead.
       maker:String((/google/i.test(f.maker||'')?f.author:f.maker)||f.author||''),stories:f.useCase==='stories'||/\bstories\b/i.test(String(f.tags||'')),ok:null,failed:false};
   }

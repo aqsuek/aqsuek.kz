@@ -31,7 +31,7 @@
 
   if (author) {
     const raw = (author.textContent || "").trim();
-    const shown = Q.displayAuthor(raw.replace(/^Автор\s*/i, ""));
+    const shown = Q.displayAuthor(raw.replace(/^Автор\s*:?\s*/i, ""));
     if (!shown || /көрсетілмеген/i.test(raw)) {
       author.hidden = true;
       author.textContent = "";
