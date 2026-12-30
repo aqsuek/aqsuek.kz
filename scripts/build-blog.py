@@ -224,6 +224,38 @@ ARTICLES = [
 </ul>
 ''',
     },
+    {
+        'slug': 'aqsuek-qalam',
+        'kind': 'Жаңалық',
+        'image': 'https://aqsuek.kz/qarip/og/aqsuek-qalam.jpg',
+        'date': '2026-12-30',
+        'title': 'Жаңа қаріп қосылды: AQSUEK Qalam',
+        'seo': 'Жаңа қазақша қаріп: AQSUEK Qalam | AQSUEK',
+        'description': 'Qarip каталогына өз қаріпіміз қосылды. Қолмен салынған әріптер, 6 стиль, қазақша толық әліпби. Тегін жүктеуге болады.',
+        'lead': 'Qarip каталогына өз қаріпіміз қосылды. Аты AQSUEK Qalam: қолмен салынған, жуан әрі жұмсақ әріптер, алты стиль. Тегін жүктей аласыз.',
+        'cta': ('/qarip/font/aqsuek-qalam/', 'Қаріпті көріп, жүктеу'),
+        'body': '''
+<style>@font-face{font-family:'AQ Qalam';font-display:swap;src:url('/qarip/fonts/preview/aqsuek-qalam.woff2') format('woff2')}
+.prose p.qalam-show{margin:0 0 22px;padding:clamp(20px,4vw,36px);border-radius:24px;background:linear-gradient(140deg,#17576B,#1F4F3C);color:#F8D347;font:400 clamp(38px,7vw,68px)/1.2 'AQ Qalam',sans-serif;overflow-wrap:anywhere}</style>
+<p class="qalam-show">Қазақстан, Бали, Фукуок</p>
+<h2>Қайдан шықты</h2>
+<p>Бұл әріптер алдымен саяхат карусельдерінің тақырыбына қолмен салынған еді. Кейін соларды суреттен алып, қалған әріптерді сол қолға ұқсатып толықтырдық. Сөйтіп толық қаріп шықты.</p>
+
+<h2>Не бар</h2>
+<ul>
+  <li>Алты стиль: Light, Regular, Bold және әрқайсысының курсиві.</li>
+  <li>Қазақша толық әліпби: Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І.</li>
+  <li>Орысша және латын әріптері, цифрлар, тыныс белгілері, ₸ белгісі.</li>
+  <li>Кіші әріптер бас әріптің кішірейген түрі болып салынған.</li>
+</ul>
+
+<h2>Қайда жарасады</h2>
+<p>Қаріп ірі жазуға арналған: Stories, карусель мен YouTube мұқабасының тақырыбы, постер. Ұзақ мәтінге қарапайым қаріп алған дұрыс.</p>
+
+<h2>Қалай қолданамын</h2>
+<p><a href="/qarip/font/aqsuek-qalam/">Қаріп бетінде</a> өз мәтініңізді жазып көріп, zip файлын жүктеп алыңыз. Орнату жолы <a href="/blog/qazaqsha-qarip-ornatu/">бөлек нұсқаулықта</a> жазылған. Орнатпай-ақ Stories жасағыңыз келсе, <a href="/tanba/stories/?font=aqsuek-qalam">Таңба редакторында</a> осы қаріпті таңдаңыз.</p>
+''',
+    },
 ]
 
 
@@ -302,7 +334,7 @@ def main():
         ld = {
             '@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'],
             'datePublished': a['date'], 'dateModified': a['date'], 'inLanguage': 'kk', 'mainEntityOfPage': url,
-            'image': 'https://aqsuek.kz/assets/aqsuek/og.jpg',
+            'image': a.get('image', 'https://aqsuek.kz/assets/aqsuek/og.jpg'),
             'author': {'@type': 'Organization', 'name': 'AQSUEK', 'url': 'https://aqsuek.kz/'},
             'publisher': {'@type': 'Organization', 'name': 'AQSUEK', 'logo': {'@type': 'ImageObject', 'url': 'https://aqsuek.kz/assets/aqsuek/favicon.svg'}},
         }
@@ -319,7 +351,7 @@ def main():
     <header class="page-head">
       <h1>{html.escape(a['title'])}</h1>
       <p class="lead">{html.escape(a['lead'])}</p>
-      <p class="meta-line">Нұсқаулық · <time datetime="{a['date']}">{fmt_date(a['date'])}</time></p>
+      <p class="meta-line">{a.get("kind", "Нұсқаулық")} · <time datetime="{a['date']}">{fmt_date(a['date'])}</time></p>
     </header>
     <article class="prose glass">{a['body']}
       <div class="prose-cta"><a class="btn tinted glass" href="{a['cta'][0]}">{html.escape(a['cta'][1])}</a></div>
@@ -328,7 +360,10 @@ def main():
         d = os.path.join(SITE, 'blog', a['slug'])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(page(a.get('seo', a['title'] + ' | AQSUEK'), a['description'], url, body, head))
+            out = page(a.get('seo', a['title'] + ' | AQSUEK'), a['description'], url, body, head)
+            if a.get('image'):
+                out = out.replace('https://aqsuek.kz/assets/aqsuek/og.jpg', a['image'])
+            f.write(out)
         cards.append(f'''      <li><a class="post-card glass" href="/blog/{a["slug"]}/"><time class="meta-line" datetime="{a["date"]}">{fmt_date(a["date"])}</time><h2>{html.escape(a["title"])}</h2><p>{html.escape(a["description"])}</p><span class="more">Оқу</span></a></li>''')
     body = '''    <header class="page-head">
       <h1>Қазақша контент жасау туралы нұсқаулықтар</h1>
